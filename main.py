@@ -24,6 +24,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # The gate allows 1 to 180 characters of UTF-8 text; refuse to
+    # write a line that would fail it instead of submitting junk.
+    if not 1 <= len(ENTRY) <= 180:
+        raise ValueError("entry must be 1-180 characters, got %d" % len(ENTRY))
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
